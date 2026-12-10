@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest exponent is one. The two constant membership choices occur at this exponent as the empty and full residue subsets.",
+      "clause": "periodic-domain",
+      "conclusion": "Every periodic S yields such an A because membership is constant on residue classes. Every A determines a positive-integer periodic set via its inverse image.",
+      "definitions": "Fin (2 ^ k) lists representatives from zero through 2 ^ k minus one. The modulo operation selects exactly the residue of a natural number.",
+      "dependencies": "The fact 2 ^ k > 0 justifies Nat.mod_lt. Positivity of the orbit begins at the explicit positive-start requirement.",
+      "hypotheses": "The target guard 0 < k gives the exponent range of Definition 5.3. Membership of a positive x in S is membership of its residue in A.",
+      "nonvacuity": "The domain is inhabited at k equal to one. Taking all residues gives S equal to all positive integers and supplies a supercritical example.",
+      "quantifiers": "The common stem takes any positive exponent k and any periodic set S. The target binds every natural k and residue subset A before the implication.",
+      "scope_and_credit": "The domain follows Vasilyev’s convention on p. 1, Definition 5.3 on p. 21 and the shared stem of Question 7.9 on p. 33.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower step fixes one. At even x the added one is dropped by natural division, while at odd x it gives the rounding increment.",
+      "clause": "up-down-step",
+      "conclusion": "Agreement of both ceiling branches gives agreement at each step, and preservation of positivity gives agreement for every iterate from a positive start.",
+      "definitions": "For a natural m, natural division (m + 1) / 2 equals the ceiling of m divided by two. The two numerators use m equal to 3x and x.",
+      "dependencies": "This correspondence uses the residue membership definition and the elementary natural-division identity for even and odd inputs.",
+      "hypotheses": "The upper branch applies exactly when the residue of x lies in A, which is the definition of x belonging to S.",
+      "nonvacuity": "Both branches can act at positive inputs as A varies. Each output is at least one for any positive input.",
+      "quantifiers": "For every positive x, a fixed set A determines which of the two deterministic branches is taken at x.",
+      "scope_and_credit": "The step is Vasilyev’s Definition 1.1 and equation (1.1) on p. 2. It supplies the dynamics for Question 7.9(b).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The representative of the zero residue is M. For k equal to one the second successor differs from the first by one modulo two.",
+      "clause": "residue-edges",
+      "conclusion": "The edge relation implements both directed arrows, including modular wrapping in the second destination.",
+      "definitions": "FirstSuccessor takes the step at the positive representative and reduces it modulo M. The other destination is obtained by adding M divided by two and reducing again.",
+      "dependencies": "The graph depends on the preceding residue and step definitions. Adding one modulus to a representative changes the next value by M/2 or 3M/2, the same class modulo M.",
+      "hypotheses": "The paper assumes k at least one, so M is even and its half lies strictly between zero and M.",
+      "nonvacuity": "Each residue has exactly two distinct successors for every admissible exponent, so the two probabilities of one half form a full transition row.",
+      "quantifiers": "For every residue r, the edge relation tests whether s equals one of the two specified destinations.",
+      "scope_and_credit": "Vasilyev gives the positive representative, directed successor pair and fair residue walk in Definition 5.3 on p. 21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length-zero paths account for reachability from a vertex to itself. The two distinct successors rule out a closed singleton in this graph.",
+      "clause": "closed-class",
+      "conclusion": "These conditions define a closed communicating class of the residue walk, with the induced finite chain irreducible.",
+      "definitions": "The Lean relation ReflTransGen expresses a finite directed path. Repeated application of closure keeps every vertex of such a path inside C.",
+      "dependencies": "Reachability uses the directed edge relation, and closure ensures that restricting the fair transitions to C retains the full row probability.",
+      "hypotheses": "Membership in C requires a nonempty residue set, closure for both successor edges, and directed reachability between all its vertices.",
+      "nonvacuity": "A nonempty finite directed graph has a sink strongly connected component. With k equal to one and A full, the whole two-vertex graph is such a class.",
+      "quantifiers": "Closure quantifies over every edge from a class member. Strong connectivity quantifies over every ordered pair of class members.",
+      "scope_and_credit": "The definition is Vasilyev’s Definition 5.8 on p. 23. Question 7.9(b) quantifies existentially over these classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exterior stationarity equations reduce to zero on both sides. The support condition also accommodates the case where C is the whole state set.",
+      "clause": "stationary-law",
+      "conclusion": "Extending the class law by zero gives the global equations, since edges leaving C are absent. Restricting a global witness with zero exterior mass recovers the class law and preserves mass one.",
+      "definitions": "Transition is one half exactly on an edge. StationaryOn specifies nonnegative weights, zero exterior mass, total mass one and the incoming stationarity equation.",
+      "dependencies": "Existence and uniqueness use the finite irreducible Markov-chain fact stated in Definition 5.8. The algebraic equivalence uses the closure condition and finite sums.",
+      "hypotheses": "The class is closed and strongly connected and the two outgoing neighbors are distinct. Its induced walk is a finite irreducible Markov chain.",
+      "nonvacuity": "The finite irreducible chain has a stationary probability distribution. For k equal to one, the two-state fair chain has weights one half at each residue.",
+      "quantifiers": "The hypothesis uses a single real weight function μ with inequalities or equalities for each residue and a stationarity equation for each destination.",
+      "scope_and_credit": "Vasilyev defines the transition rule on p. 21 and identifies the unique class law on p. 23. The Lean existential witness expresses that same law.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty intersection has weight zero. Including all of C in A counts the full unit mass.",
+      "clause": "up-frequency",
+      "conclusion": "The finite sum equals the effective up-frequency π_C(S) in Definition 5.8 and supplies the real value compared with the threshold.",
+      "definitions": "The conditional finite sum is the total stationary probability of residues in the intersection of C and the up-residue set A.",
+      "dependencies": "The sum relies on the normalization and support of the stationary law and on the residue-set representation of S.",
+      "hypotheses": "The law is supported on C and the original periodic set enters as its residue subset A, so every counted residue selects the up step.",
+      "nonvacuity": "For the full up-set and its stationary class the sum is one, while the empty up-set yields zero.",
+      "quantifiers": "The frequency is evaluated for a fixed A, closed class C and stationary distribution μ, with one summand for each residue.",
+      "scope_and_credit": "Vasilyev defines π_C(S) as stationary mass in Definition 5.8 on p. 23. His examples distinguish this mass from natural density.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold is strict. An admissible set with no supercritical class does not activate the implication, and k equal to zero is outside the stated domain.",
+      "clause": "supercritical-implication",
+      "conclusion": "The positive-existence conclusion is the consequent of the conditional. The order of the operands in Lean expresses the source’s greater-than comparison.",
+      "definitions": "Supercriticality is π_C(S) greater than log base 3 of 2. The real change-of-base ratio is Real.log 2 divided by Real.log 3.",
+      "dependencies": "The comparison uses the stationary mass just defined and the logarithm change-of-base formula with positive denominator.",
+      "hypotheses": "The class and the real weight function must satisfy closure, strong connectivity, stationarity and the strict lower bound on frequency.",
+      "nonvacuity": "For k equal to one, A full, C full and equal stationary weights, the up-frequency is one. Since 2 is less than 3, the change-of-base ratio is strictly below one.",
+      "quantifiers": "The universal period and residue set come before the guard on k. The antecedent asks for one class C and its stationary distribution μ.",
+      "scope_and_credit": "This is the antecedent of Vasilyev’s Question 7.9(b) on p. 33. Theorem 5.9(b) on p. 23 uses it for the finite-time growth estimate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source permits a start in any residue, including the zero residue when represented by a positive integer. Time starts at zero and the strict inequalities concern eventual times.",
+      "clause": "divergent-orbit",
+      "conclusion": "A deterministic orbit that repeats is eventually periodic. Any orbit without repetition visits a finite initial interval only finitely often, so it tends to infinity. This gives the paper’s unboundedness equivalence.",
+      "definitions": "Repeated application of the step is T_S raised to its iterate index. Strict eventual escape above each natural bound is the positive-infinity limit.",
+      "dependencies": "The orbit equivalence uses determinism and finite initial intervals of positive integers. The fixed-time density estimate allows a different set of starts at each time.",
+      "hypotheses": "The positive initial value lies in the paper’s domain and remains positive under either ceiling step. The closed class witness imposes the frequency hypothesis on the map.",
+      "nonvacuity": "When every residue is an up-residue, the step increases every positive input by at least one, so the requested limit holds in an example satisfying the hypothesis.",
+      "quantifiers": "One positive x is chosen before all bounds B. Each B permits its own N, and the inequality then holds at every n at or beyond N.",
+      "scope_and_credit": "Vasilyev poses the existence question on p. 33, defines unboundedness on p. 2, and gives the fixed-time result on p. 23. The modulo-eight example on p. 32 answers one residue-set instance.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ef5a82617f5d4cd7cd6fe12deb6231353f28f4306b063fdde3801947f1a100dc",
+  "repository": "lean4human/L4H-20261210-133618-EC38-VasilyevSupercriticalPeriodicUnbounded",
+  "reviewer_operation": "site-review-SKexbtjGozVSpuMQ3dTykyLyser5N1RNge2wwsqZqm0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the whole conditional in Question 7.9(b), including the common periodic hypothesis, the positive-integer step, both residue successors, the closed class and stationary law, the strict frequency threshold and the existence of one escaping orbit. Definition 1.1, the orbit convention and Definitions 5.3 and 5.8 give the interpretation of each clause.",
+  "source_digest": "23caa91c259db8f01750cc5269cf8fcf64349b674e9b632e3e7a3f3e25788946",
+  "target_id": "proposition"
+}

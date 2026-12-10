@@ -24,6 +24,30 @@
           "value": "有限马尔可夫链的有效上升频率给出了任意充分长固定时段内的增长条件。本题考察这个条件能否保证有一个固定的正整数起点，其轨道趋于无穷大。"
         }
       },
+      "review": {
+        "boundary_cases": "For k equal to one the two destinations are still distinct. Residue zero uses the positive representative 2 ^ k. The empty and full up-sets are allowed, and the threshold stays strict.",
+        "correspondence": {
+          "conclusion": "There is one positive starting integer whose iterates eventually stay strictly above each natural bound. The bound may determine its own cutoff time.",
+          "correspondence": "The chosen positive representative and modular reduction give the paper’s successors. Closure and zero extension identify the two forms of the stationary law. The paper’s deterministic orbit dichotomy identifies unboundedness with the target’s limiting statement.",
+          "definitions": "Pages 1–2 define the positive-integer domain, the ceiling steps and the orbit dichotomy. Definition 5.3 on p. 21 defines the residue graph and its fair walk. Definition 5.8 on p. 23 defines the closed class and its stationary up-frequency.",
+          "hypotheses": "The target takes every k at least one and every residue subset. A witness closed class carries a nonnegative stationary law of total mass one, with mass on the up-residues strictly above log base 3 of 2.",
+          "reviewer": "site-review-SKexbtjGozVSpuMQ3dTykyLyser5N1RNge2wwsqZqm0",
+          "scope": "The target covers Question 7.9(b) for every admissible period and residue set. Its start can lie anywhere in the positive integers. The finite-time theorem and the modulo-eight example describe the partial results credited to the author.",
+          "source_statement": "Vasilyev, arXiv:2611.20344v2, §7, Question 7.9(b), printed and PDF p. 33, asks whether a periodic S with a closed class whose effective up-frequency exceeds log base 3 of 2 has an unbounded up-down map."
+        },
+        "dependencies": "The frozen Lean file imports Mathlib and defines the graph, law, frequency and proposition in that file. Matching the source uses finite irreducible Markov-chain uniqueness and the deterministic positive-integer orbit dichotomy.",
+        "domains": "The original positive integers are expressed by positivity in Lean ℕ. Fin (2 ^ k) indexes one residue per congruence class, and the stationary weights and log threshold are real.",
+        "evidence": {
+          "audit_sha256": "4eec1743426d5641d1911185118665ff798bd3efbbdd0693528de0002e9ac127",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ef5a82617f5d4cd7cd6fe12deb6231353f28f4306b063fdde3801947f1a100dc"
+        },
+        "nonvacuity": "For k equal to one and the full up-set, both residues form a closed class, the fair two-state chain has uniform stationary weights, and the up-frequency is one, which strictly exceeds log base 3 of 2.",
+        "preparer": "site-publication-f5978ad92b2a38a95596499575d6253a7e88d614",
+        "reviewer": "site-review-SKexbtjGozVSpuMQ3dTykyLyser5N1RNge2wwsqZqm0",
+        "source_sha256": "23caa91c259db8f01750cc5269cf8fcf64349b674e9b632e3e7a3f3e25788946",
+        "target_digest": "7358d8b6eb643554c0993f47c54a98536a0dd6da04f1a811d6d24dee6441f4df"
+      },
       "source": {
         "authors": [
           "Oleg Vasilyev"
@@ -34,7 +58,7 @@
         "revision": "f5978ad92b2a38a95596499575d6253a7e88d614",
         "sha256": "23caa91c259db8f01750cc5269cf8fcf64349b674e9b632e3e7a3f3e25788946"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7358d8b6eb643554c0993f47c54a98536a0dd6da04f1a811d6d24dee6441f4df"
     }
   }
