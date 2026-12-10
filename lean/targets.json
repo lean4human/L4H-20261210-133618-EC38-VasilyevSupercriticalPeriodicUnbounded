@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133618-EC38-VasilyevSupercriticalPeriodicUnbounded",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 1$ and every set $S$ of positive integers periodic modulo $2^k$, suppose the residue graph $R_k(S)$ has a closed class $C$ with $\\pi_C(S)>\\log_3 2$. Must there exist a positive integer $x_0$ such that $\\displaystyle\\lim_{n\\to\\infty}T_S^n(x_0)=+\\infty$?",
+          "title": "Vasilyev’s Question 7.9(b) on divergent orbits of supercritical periodic up-down maps",
+          "value": "The effective up-frequency provides a finite Markov-chain criterion for growth over any sufficiently long fixed time. The question asks whether this criterion guarantees a single positive integer whose orbit escapes to infinity."
+        },
+        "zh": {
+          "statement": "给定任意整数 $k\\ge 1$ 和任意模 $2^k$ 周期的正整数集 $S$，若剩余类图 $R_k(S)$ 有一个闭类 $C$ 满足 $\\pi_C(S)>\\log_3 2$，是否必存在正整数起点 $x_0$，使 $\\displaystyle\\lim_{n\\to\\infty}T_S^n(x_0)=+\\infty$？",
+          "title": "超临界周期升降映射的发散轨道（瓦西里耶夫问题 7.9(b)）",
+          "value": "有限马尔可夫链的有效上升频率给出了任意充分长固定时段内的增长条件。本题考察这个条件能否保证有一个固定的正整数起点，其轨道趋于无穷大。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Oleg Vasilyev"
+        ],
+        "locator": "§7, Question 7.9(b) under “Typical and periodic sets,” printed and PDF p. 33.",
+        "path": "README.md",
+        "prior_credit": "Oleg Vasilyev posed the question and proved the finite-time growth estimate in Theorem 5.9(b), with a uniform positive lower density of growing starts for each sufficiently large time. He proved divergence for every positive start for the particular set obtained by omitting the residue 7 modulo 8 in §6.5.",
+        "revision": "f5978ad92b2a38a95596499575d6253a7e88d614",
+        "sha256": "23caa91c259db8f01750cc5269cf8fcf64349b674e9b632e3e7a3f3e25788946"
+      },
+      "state": "preparing",
+      "target_digest": "7358d8b6eb643554c0993f47c54a98536a0dd6da04f1a811d6d24dee6441f4df"
+    }
+  }
 }
