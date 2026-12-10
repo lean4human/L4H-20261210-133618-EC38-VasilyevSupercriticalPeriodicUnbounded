@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P=\\{1,2,3,\\ldots\\}$, $M=2^k$, and let $A\\subseteq\\mathbb{Z}/M\\mathbb{Z}$ be the set of residues defining $S=\\{x\\in P:x\\bmod M\\in A\\}$.",
+      "id": "periodic-domain",
+      "lean_fragment": "abbrev VasilyevQuestion79b.Residue (k : ℕ) := Fin (2 ^ k)\n\ndef VasilyevQuestion79b.residueOf (k x : ℕ) : VasilyevQuestion79b.Residue k :=\n  ⟨x % (2 ^ k), Nat.mod_lt _ (pow_pos (by decide : 0 < (2 : ℕ)) k)⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T_S(x)=\\begin{cases}\n\\lceil 3x/2\\rceil & x\\in S,\\\\\n\\lceil x/2\\rceil & x\\notin S.\n\\end{cases}",
+      "id": "up-down-step",
+      "lean_fragment": "  exact if VasilyevQuestion79b.residueOf k x ∈ A then (3 * x + 1) / 2 else (x + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $r\\in\\mathbb{Z}/M\\mathbb{Z}$, let $\\hat r$ be its representative in $\\{1,\\ldots,M\\}$ and set $g(r)=T_S(\\hat r)\\bmod M$. The directed edges of $R_k(S)$ from $r$ are the following, with both destinations taken modulo $M$.\n$$\nr\\longrightarrow g(r),\\qquad r\\longrightarrow g(r)+M/2.",
+      "id": "residue-edges",
+      "lean_fragment": "    (VasilyevQuestion79b.step A (if r.val = 0 then 2 ^ k else r.val))\n\n/-- The two outgoing edges from Definition 5.3. -/\ndef VasilyevQuestion79b.edge {k : ℕ} (A : Set (VasilyevQuestion79b.Residue k))\n    (r s : VasilyevQuestion79b.Residue k) : Prop :=\n  let g := VasilyevQuestion79b.firstSuccessor A r\n  s = g ∨ s = VasilyevQuestion79b.residueOf k (g.val + 2 ^ k / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A closed class $C$ is a nonempty strongly connected set of residues with no edge leaving it.",
+      "id": "closed-class",
+      "lean_fragment": "  C.Nonempty ∧\n    (∀ r ∈ C, ∀ s, VasilyevQuestion79b.edge A r s → s ∈ C) ∧\n    (∀ r ∈ C, ∀ s ∈ C, Relation.ReflTransGen (VasilyevQuestion79b.edge A) r s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The residue Markov chain assigns probability $p(r,s)=1/2$ to each of the two distinct successors $s$ of $r$ and probability zero to every other $s$. On $C$ its unique stationary distribution $\\mu_C$ has nonnegative weights and satisfies\n$$\n\\sum_{r\\in C}\\mu_C(r)=1,\\qquad\n\\mu_C(s)=\\sum_{r\\in C}\\mu_C(r)p(r,s)\\quad(s\\in C),\\qquad",
+      "id": "stationary-law",
+      "lean_fragment": "  exact if VasilyevQuestion79b.edge A r s then (1 : ℝ) / 2 else 0\n\n/-- The stationary law on C, extended by zero to all residues. -/\ndef VasilyevQuestion79b.stationaryOn {k : ℕ}\n    (A C : Set (VasilyevQuestion79b.Residue k)) (μ : VasilyevQuestion79b.Residue k → ℝ) :\n    Prop :=\n  (∀ r, 0 ≤ μ r) ∧\n    (∀ r, r ∉ C → μ r = 0) ∧\n    (∑ r, μ r) = 1 ∧\n    (∀ s, μ s = ∑ r, μ r * VasilyevQuestion79b.transition A r s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\pi_C(S)=\\sum_{r\\in C\\cap A}\\mu_C(r).",
+      "id": "up-frequency",
+      "lean_fragment": "  exact ∑ r, if r ∈ C ∧ r ∈ A then μ r else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\ge 1$ and every set $S$ of positive integers periodic modulo $2^k$, suppose the residue graph $R_k(S)$ has a closed class $C$ with $\\pi_C(S)>\\log_3 2$.",
+      "id": "supercritical-implication",
+      "lean_fragment": "  ∀ (k : ℕ) (A : Set (VasilyevQuestion79b.Residue k)), 0 < k →\n    (∃ (C : Set (VasilyevQuestion79b.Residue k)) (μ : VasilyevQuestion79b.Residue k → ℝ),\n      VasilyevQuestion79b.closedClass A C ∧\n        VasilyevQuestion79b.stationaryOn A C μ ∧\n        Real.log 2 / Real.log 3 < VasilyevQuestion79b.upFrequency A C μ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there exist a positive integer $x_0$ such that $\\displaystyle\\lim_{n\\to\\infty}T_S^n(x_0)=+\\infty$?",
+      "id": "divergent-orbit",
+      "lean_fragment": "    ∃ x : ℕ, 0 < x ∧\n      ∀ B : ℕ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → B < (VasilyevQuestion79b.step A)^[n] x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f5978ad92b2a38a95596499575d6253a7e88d614",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target represents every period by a set of residues and expresses divergence by eventual passage above every natural bound from a single positive start.",
+      "credit": "Oleg Vasilyev posed Question 7.9(b) on p. 33 of arXiv:2611.20344v2. His Theorem 5.9(b) establishes a finite-time lower-density estimate, and §6.5 proves divergence for the particular periodic set omitting the residue 7 modulo 8.",
+      "motivation": "A finite residue chain measures the long-run up-step frequency within a closed class. The question asks whether a strictly supercritical class guarantees a positive-integer orbit escaping to infinity.",
+      "statement": "For every integer $k\\ge 1$ and every set $S$ of positive integers periodic modulo $2^k$, suppose the residue graph $R_k(S)$ has a closed class $C$ with $\\pi_C(S)>\\log_3 2$. Must there exist a positive integer $x_0$ such that $\\displaystyle\\lim_{n\\to\\infty}T_S^n(x_0)=+\\infty$?",
+      "title": "Vasilyev’s Question 7.9(b) on divergent orbits of supercritical periodic up-down maps"
+    },
+    "zh": {
+      "contribution": "Lean 用剩余类集合参数化每个周期集，并要求从同一个正整数起点出发，对任一自然数上界最终始终严格超过该界。",
+      "credit": "奥列格·瓦西里耶夫在 arXiv:2611.20344v2 第 33 页提出问题 7.9(b)。其定理 5.9(b) 给出有限时段增长起点的下密度界，第 6.5 节证明去掉模 8 的剩余类 7 的特例中所有轨道发散。",
+      "motivation": "有限剩余类链的平稳分布给出闭类内的有效上升频率。原题考察一个严格超临界的闭类是否足以保证存在趋于无穷大的正整数轨道。",
+      "statement": "给定任意整数 $k\\ge 1$ 和任意模 $2^k$ 周期的正整数集 $S$，若剩余类图 $R_k(S)$ 有一个闭类 $C$ 满足 $\\pi_C(S)>\\log_3 2$，是否必存在正整数起点 $x_0$，使 $\\displaystyle\\lim_{n\\to\\infty}T_S^n(x_0)=+\\infty$？",
+      "title": "超临界周期升降映射的发散轨道（瓦西里耶夫问题 7.9(b)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133618-EC38-VasilyevSupercriticalPeriodicUnbounded",
+  "review_scope": {
+    "boundary_cases": "For k equal to one the two destinations are still distinct. Residue zero uses the positive representative 2 ^ k. The empty and full up-sets are allowed, and the threshold stays strict.",
+    "correspondence": {
+      "conclusion": "There is one positive starting integer whose iterates eventually stay strictly above each natural bound. The bound may determine its own cutoff time.",
+      "correspondence": "The chosen positive representative and modular reduction give the paper’s successors. Closure and zero extension identify the two forms of the stationary law. The paper’s deterministic orbit dichotomy identifies unboundedness with the target’s limiting statement.",
+      "definitions": "Pages 1–2 define the positive-integer domain, the ceiling steps and the orbit dichotomy. Definition 5.3 on p. 21 defines the residue graph and its fair walk. Definition 5.8 on p. 23 defines the closed class and its stationary up-frequency.",
+      "hypotheses": "The target takes every k at least one and every residue subset. A witness closed class carries a nonnegative stationary law of total mass one, with mass on the up-residues strictly above log base 3 of 2.",
+      "reviewer": "site-review-SKexbtjGozVSpuMQ3dTykyLyser5N1RNge2wwsqZqm0",
+      "scope": "The target covers Question 7.9(b) for every admissible period and residue set. Its start can lie anywhere in the positive integers. The finite-time theorem and the modulo-eight example describe the partial results credited to the author.",
+      "source_statement": "Vasilyev, arXiv:2611.20344v2, §7, Question 7.9(b), printed and PDF p. 33, asks whether a periodic S with a closed class whose effective up-frequency exceeds log base 3 of 2 has an unbounded up-down map."
+    },
+    "dependencies": "The frozen Lean file imports Mathlib and defines the graph, law, frequency and proposition in that file. Matching the source uses finite irreducible Markov-chain uniqueness and the deterministic positive-integer orbit dichotomy.",
+    "domains": "The original positive integers are expressed by positivity in Lean ℕ. Fin (2 ^ k) indexes one residue per congruence class, and the stationary weights and log threshold are real.",
+    "nonvacuity": "For k equal to one and the full up-set, both residues form a closed class, the fair two-state chain has uniform stationary weights, and the up-frequency is one, which strictly exceeds log base 3 of 2.",
+    "preparer": "site-publication-f5978ad92b2a38a95596499575d6253a7e88d614",
+    "reviewer": "site-review-SKexbtjGozVSpuMQ3dTykyLyser5N1RNge2wwsqZqm0",
+    "source_sha256": "23caa91c259db8f01750cc5269cf8fcf64349b674e9b632e3e7a3f3e25788946",
+    "target_digest": "7358d8b6eb643554c0993f47c54a98536a0dd6da04f1a811d6d24dee6441f4df"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oleg Vasilyev"
+    ],
+    "locator": "§7, Question 7.9(b) under “Typical and periodic sets,” printed and PDF p. 33.",
+    "path": "README.md",
+    "prior_credit": "Oleg Vasilyev posed the question and proved the finite-time growth estimate in Theorem 5.9(b), with a uniform positive lower density of growing starts for each sufficiently large time. He proved divergence for every positive start for the particular set obtained by omitting the residue 7 modulo 8 in §6.5.",
+    "revision": "f5978ad92b2a38a95596499575d6253a7e88d614",
+    "sha256": "23caa91c259db8f01750cc5269cf8fcf64349b674e9b632e3e7a3f3e25788946"
+  },
+  "source_digest": "23caa91c259db8f01750cc5269cf8fcf64349b674e9b632e3e7a3f3e25788946",
+  "sources": {
+    "README.md": {
+      "sha256": "23caa91c259db8f01750cc5269cf8fcf64349b674e9b632e3e7a3f3e25788946"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Function\n\n/-- The residues modulo 2^k, represented by 0 through 2^k - 1. -/\nabbrev VasilyevQuestion79b.Residue (k : ℕ) := Fin (2 ^ k)\n\ndef VasilyevQuestion79b.residueOf (k x : ℕ) : VasilyevQuestion79b.Residue k :=\n  ⟨x % (2 ^ k), Nat.mod_lt _ (pow_pos (by decide : 0 < (2 : ℕ)) k)⟩\n\n/-- The up-down map of the positive integers whose residues lie in A. -/\nnoncomputable def VasilyevQuestion79b.step {k : ℕ}\n    (A : Set (VasilyevQuestion79b.Residue k)) (x : ℕ) : ℕ := by\n  classical\n  exact if VasilyevQuestion79b.residueOf k x ∈ A then (3 * x + 1) / 2 else (x + 1) / 2\n\n/-- The first successor uses the representative in [1, 2^k]. -/\nnoncomputable def VasilyevQuestion79b.firstSuccessor {k : ℕ}\n    (A : Set (VasilyevQuestion79b.Residue k)) (r : VasilyevQuestion79b.Residue k) :\n    VasilyevQuestion79b.Residue k :=\n  VasilyevQuestion79b.residueOf k\n    (VasilyevQuestion79b.step A (if r.val = 0 then 2 ^ k else r.val))\n\n/-- The two outgoing edges from Definition 5.3. -/\ndef VasilyevQuestion79b.edge {k : ℕ} (A : Set (VasilyevQuestion79b.Residue k))\n    (r s : VasilyevQuestion79b.Residue k) : Prop :=\n  let g := VasilyevQuestion79b.firstSuccessor A r\n  s = g ∨ s = VasilyevQuestion79b.residueOf k (g.val + 2 ^ k / 2)\n\n/-- A closed class is nonempty, has no outgoing edge, and is strongly connected. -/\ndef VasilyevQuestion79b.closedClass {k : ℕ}\n    (A C : Set (VasilyevQuestion79b.Residue k)) : Prop :=\n  C.Nonempty ∧\n    (∀ r ∈ C, ∀ s, VasilyevQuestion79b.edge A r s → s ∈ C) ∧\n    (∀ r ∈ C, ∀ s ∈ C, Relation.ReflTransGen (VasilyevQuestion79b.edge A) r s)\n\n/-- For k ≥ 1, the two distinct successors each receive probability one half. -/\nnoncomputable def VasilyevQuestion79b.transition {k : ℕ}\n    (A : Set (VasilyevQuestion79b.Residue k)) (r s : VasilyevQuestion79b.Residue k) :\n    ℝ := by\n  classical\n  exact if VasilyevQuestion79b.edge A r s then (1 : ℝ) / 2 else 0\n\n/-- The stationary law on C, extended by zero to all residues. -/\ndef VasilyevQuestion79b.stationaryOn {k : ℕ}\n    (A C : Set (VasilyevQuestion79b.Residue k)) (μ : VasilyevQuestion79b.Residue k → ℝ) :\n    Prop :=\n  (∀ r, 0 ≤ μ r) ∧\n    (∀ r, r ∉ C → μ r = 0) ∧\n    (∑ r, μ r) = 1 ∧\n    (∀ s, μ s = ∑ r, μ r * VasilyevQuestion79b.transition A r s)\n\n/-- The effective up-frequency is the stationary mass of C ∩ A. -/\nnoncomputable def VasilyevQuestion79b.upFrequency {k : ℕ}\n    (A C : Set (VasilyevQuestion79b.Residue k)) (μ : VasilyevQuestion79b.Residue k → ℝ) :\n    ℝ := by\n  classical\n  exact ∑ r, if r ∈ C ∧ r ∈ A then μ r else 0\n\n/-- The proposition asked in Question 7.9(b) of arXiv:2611.20344v2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (A : Set (VasilyevQuestion79b.Residue k)), 0 < k →\n    (∃ (C : Set (VasilyevQuestion79b.Residue k)) (μ : VasilyevQuestion79b.Residue k → ℝ),\n      VasilyevQuestion79b.closedClass A C ∧\n        VasilyevQuestion79b.stationaryOn A C μ ∧\n        Real.log 2 / Real.log 3 < VasilyevQuestion79b.upFrequency A C μ) →\n    ∃ x : ℕ, 0 < x ∧\n      ∀ B : ℕ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → B < (VasilyevQuestion79b.step A)^[n] x\n",
+    "state": "preparing",
+    "target_digest": "7358d8b6eb643554c0993f47c54a98536a0dd6da04f1a811d6d24dee6441f4df"
+  },
+  "target_id": "proposition"
+}
